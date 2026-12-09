@@ -1,0 +1,236 @@
+{
+  "descripcion": "Funcionalidades del proyecto. Una funcionalidad solo cuenta como VERIFICADA si sus pruebas pasan (scripts/verificar.py); nadie la marca a mano. 'prueba': null significa pendiente; si es una lista, deben pasar todas.",
+  "funcionalidades": [
+    {
+      "id": "F01",
+      "titulo": "Contrato del CSV: encabezados canónicos y unidades por familia de aparato (MW/kW, kvar/var)",
+      "prueba": [
+        "tests/test_esquema.py"
+      ]
+    },
+    {
+      "id": "F02",
+      "titulo": "Carga y limpieza: duplicados del mismo minuto y falsos ceros (dato perdido codificado como cero)",
+      "prueba": [
+        "tests/test_carga.py",
+        "tests/test_carga_validaciones.py",
+        "tests/test_carga_plausibilidad.py"
+      ]
+    },
+    {
+      "id": "F03",
+      "titulo": "Energía por periodo con contadores robustos, hora punta y demanda de 15 min con la convención de la factura",
+      "prueba": [
+        "tests/test_energia.py",
+        "tests/test_energia_punta.py",
+        "tests/test_energia_robusta.py"
+      ]
+    },
+    {
+      "id": "F04",
+      "titulo": "Calidad de datos: huecos y lecturas físicamente imposibles (kW > kVA)",
+      "prueba": [
+        "tests/test_calidad.py",
+        "tests/test_calidad_diaria.py",
+        "tests/test_calidad_robustez.py",
+        "tests/test_calidad_auditoria.py"
+      ]
+    },
+    {
+      "id": "F05",
+      "titulo": "Datos sintéticos multi-sede con verdad conocida y los mismos defectos que un CSV real",
+      "prueba": [
+        "tests/test_sintetico.py",
+        "tests/test_sintetico_verdad.py"
+      ]
+    },
+    {
+      "id": "F06",
+      "titulo": "Lectura de recibos: PDF a JSON validado con reconciliación aritmética",
+      "prueba": [
+        "tests/test_recibos.py",
+        "tests/test_recibos_citas.py",
+        "tests/test_recibos_extraccion.py",
+        "tests/test_recibos_reconciliacion.py",
+        "tests/test_recibos_revision.py"
+      ]
+    },
+    {
+      "id": "F07",
+      "titulo": "Reactiva: exceso cobrado, origen por tablero y si los bancos de condensadores operan",
+      "prueba": [
+        "tests/test_reactiva.py",
+        "tests/test_reactiva_banco.py",
+        "tests/test_reactiva_simulador.py",
+        "tests/test_reactiva_sintetico.py",
+        "tests/test_reactiva_total.py",
+        "tests/test_ahorro.py",
+        "tests/test_ahorro_formato.py"
+      ]
+    },
+    {
+      "id": "F08",
+      "titulo": "Detección de anomalías (consumo nocturno, pico en hora punta, contador plano) contra la verdad conocida",
+      "prueba": [
+        "tests/test_anomalias.py",
+        "tests/test_anomalias_casos_limite.py",
+        "tests/test_anomalias_conjunto.py",
+        "tests/test_anomalias_revision.py",
+        "tests/test_anomalias_sintetico.py",
+        "tests/test_emparejar.py",
+        "tests/test_anomalias_utiles.py"
+      ]
+    },
+    {
+      "id": "F09",
+      "titulo": "Lectura del unifilar en DXF: cuadros de alimentadores sin coordenadas fijas, inventario (kVA, bancos, TC), cruce con las mediciones y herramienta topologia_del_local",
+      "prueba": [
+        "tests/test_unifilar_texto.py",
+        "tests/test_unifilar_inventario.py",
+        "tests/test_unifilar_cruce.py",
+        "tests/test_unifilar_cuadros.py",
+        "tests/test_unifilar_topologia.py",
+        "tests/test_unifilar_dxf.py",
+        "tests/test_agente_unifilar.py",
+        "tests/test_web_unifilar.py",
+        "tests/test_ejemplo_unifilar.py",
+        "tests/test_unifilar_cuadros_revisiones.py",
+        "tests/test_unifilar_cruce_revisiones.py",
+        "tests/test_unifilar_cruce_desempate.py",
+        "tests/test_agente_unifilar_revisiones.py"
+      ]
+    },
+    {
+      "id": "F10",
+      "titulo": "Agente orquestador con verificador de cifras y revisor independiente",
+      "prueba": [
+        "tests/test_agente_bucle.py",
+        "tests/test_agente_catalogo.py",
+        "tests/test_agente_catalogo_acciones.py",
+        "tests/test_agente_cliente.py",
+        "tests/test_agente_cliente_seguridad.py",
+        "tests/test_agente_endurecimiento.py",
+        "tests/test_agente_flujo.py",
+        "tests/test_agente_flujo_endurecimiento.py",
+        "tests/test_agente_registro.py",
+        "tests/test_agente_revisor.py",
+        "tests/test_agente_verificador.py",
+        "tests/test_agente_verificador_alcance.py",
+        "tests/test_agente_verificador_robustez.py",
+        "tests/test_agente_verificador_seguridad.py",
+        "tests/test_agente_verificador_salida_real.py",
+        "tests/test_agente_verificador_revisiones.py"
+      ]
+    },
+    {
+      "id": "F11",
+      "titulo": "Interfaz web con panel de Evidencia (el panel real se sirve: test_web_estaticos_reales)",
+      "prueba": [
+        "tests/test_web_aplicacion.py",
+        "tests/test_web_configuracion.py",
+        "tests/test_web_endurecimiento.py",
+        "tests/test_web_main.py",
+        "tests/test_web_servidor.py",
+        "tests/test_web_trabajos.py",
+        "tests/test_web_estaticos_reales.py"
+      ]
+    },
+    {
+      "id": "F13",
+      "titulo": "Conciliación contra la factura: estimar un factor de escala por medidor (total = suma de factor x medidor) y declarar la causa probable",
+      "prueba": [
+        "tests/test_conciliacion.py",
+        "tests/test_conciliacion_robustez.py",
+        "tests/test_agente_conciliacion_diferencia.py"
+      ]
+    },
+    {
+      "id": "F12",
+      "titulo": "Arnés de evaluación: LLM solo frente a agente con herramientas frente a línea base estadística",
+      "prueba": [
+        "tests/test_evaluacion_arnes.py",
+        "tests/test_evaluacion_cli.py"
+      ]
+    },
+    {
+      "id": "F14",
+      "titulo": "Robustez ante datos desconocidos: inferir con física las unidades de cada aparato (potencia frente a V·I, contador frente a la integral) y la cadencia de muestreo, avisando cuando la regla por nombre difiere de los datos",
+      "prueba": [
+        "tests/test_unidades.py",
+        "tests/test_unidades_casos_limite.py",
+        "tests/test_cadencia.py",
+        "tests/test_cadencia_casos_limite.py",
+        "tests/test_carga_unidades.py"
+      ]
+    },
+    {
+      "id": "F16",
+      "titulo": "Esquemas de CSV de otros locales: encabezados con unidades, columnas alternativas y marca de tiempo única, con errores accionables",
+      "prueba": [
+        "tests/test_esquema_flexible.py",
+        "tests/test_esquema_flexible_casos_limite.py",
+        "tests/test_esquema_flexible_columnas.py",
+        "tests/test_esquema_flexible_equivalencia.py",
+        "tests/test_esquema_flexible_tiempo.py",
+        "tests/test_esquema_flexible_unidades.py",
+        "tests/test_lectura.py",
+        "tests/test_lectura_casos_limite.py",
+        "tests/test_lectura_equivalencia.py"
+      ]
+    },
+    {
+      "id": "F15",
+      "titulo": "Unifilar genérico: extraer tablas y jerarquía de DWG, DXF, PDF o imagen, con modelo de visión de respaldo y degradación a «no determinable»",
+      "prueba": null
+    },
+    {
+      "id": "F17",
+      "titulo": "Demostración pública grabada: casete de respuestas del modelo, claves estables y guardas del dominio público",
+      "prueba": [
+        "tests/test_agente_casete.py",
+        "tests/test_agente_casete_robustez.py",
+        "tests/test_demo_grabacion.py",
+        "tests/test_web_dominio_publico.py"
+      ]
+    },
+    {
+      "id": "F18",
+      "titulo": "Modo sin mediciones: solo recibos (PDF o JSON) y plano. Análisis mensual (+30 % sobre el mes anterior, precio de la energía, reactiva, recibos que no cuadran), contraste con la carga del plano y acciones valoradas con los importes de los propios recibos",
+      "prueba": [
+        "tests/test_recibos_mensual.py",
+        "tests/test_recibos_hallazgos.py",
+        "tests/test_unifilar_carga.py",
+        "tests/test_sintetico_recibos.py",
+        "tests/test_recibos_archivo.py",
+        "tests/test_agente_recibos.py",
+        "tests/test_web_recibos.py",
+        "tests/test_recibos_periodo.py",
+        "tests/test_recibos_revision_calidad.py",
+        "tests/test_recibos_seguridad.py",
+        "tests/test_recibos_lectura_dudosa.py"
+      ]
+    },
+    {
+      "id": "F19",
+      "titulo": "Base de datos del local (DuckDB): el CSV solo ingresa lecturas; la configuración y el plano quedan guardados y las cargas se agregan sin duplicar",
+      "prueba": [
+        "tests/test_base_de_datos.py"
+      ]
+    },
+    {
+      "id": "F20",
+      "titulo": "Comparar meses (por día, por franja y por submedidor, con la frase ya redactada), proyectar un mes con su rango y marcar días 30 % sobre el mes anterior",
+      "prueba": [
+        "tests/test_comparacion_y_pronostico.py"
+      ]
+    },
+    {
+      "id": "F21",
+      "titulo": "Preguntas libres con continuidad: conversación en la interfaz, mapa de medidores del unifilar, arranque desde la base y cálculos lentos hechos de antemano",
+      "prueba": [
+        "tests/test_conversacion.py",
+        "tests/test_web_arranque_con_base.py"
+      ]
+    }
+  ]
+}
